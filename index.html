@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Plant Disease Detection System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="container">
+                <h1 class="header__title">🌿 Plant Disease Detection System</h1>
+                <p class="header__subtitle">AI-Powered Plant Health Analysis</p>
+                <p class="header__description">Upload an image of a plant leaf to detect diseases and get instant diagnosis using advanced machine learning technology.</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <div class="app-layout">
+                    <!-- Left Column - Main App -->
+                    <div class="main-column">
+                        <!-- Upload Section -->
+                        <section class="upload-section">
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-content">
+                                    <div class="upload-icon">🌱</div>
+                                    <h3>Drop your plant image here</h3>
+                                    <p>or click to browse files</p>
+                                    <div class="supported-formats">
+                                        Supports: JPG, PNG, WebP
+                                    </div>
+                                </div>
+                                <input type="file" id="fileInput" accept="image/*" class="file-input">
+                            </div>
+                            
+                            <!-- Image Preview -->
+                            <div class="image-preview hidden" id="imagePreview">
+                                <img id="previewImg" alt="Uploaded plant image">
+                                <button class="remove-image" id="removeImage">✕</button>
+                            </div>
+                        </section>
+
+                        <!-- Analysis Section -->
+                        <section class="analysis-section">
+                            <button class="btn btn--primary btn--lg analyze-btn" id="analyzeBtn" disabled>
+                                <span class="btn-icon">🔍</span>
+                                Analyze Plant
+                            </button>
+                            
+                            <!-- Loading State -->
+                            <div class="loading-state hidden" id="loadingState">
+                                <div class="loading-spinner"></div>
+                                <p class="loading-message" id="loadingMessage">🔍 Analyzing leaf patterns...</p>
+                            </div>
+                        </section>
+
+                        <!-- Results Section -->
+                        <section class="results-section hidden" id="resultsSection">
+                            <div class="result-card">
+                                <div class="result-header">
+                                    <h3>🎯 Analysis Complete</h3>
+                                    <div class="confidence-score" id="confidenceScore">95%</div>
+                                </div>
+                                
+                                <div class="result-details">
+                                    <div class="plant-info">
+                                        <div class="plant-type">
+                                            <span class="label">Plant Type:</span>
+                                            <span class="value" id="plantType">Tomato</span>
+                                        </div>
+                                        <div class="health-status">
+                                            <span class="label">Health Status:</span>
+                                            <span class="status" id="healthStatus">Healthy</span>
+                                        </div>
+                                        <div class="disease-name" id="diseaseInfo">
+                                            <span class="label">Condition:</span>
+                                            <span class="value" id="diseaseName">No disease detected</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="description-section">
+                                        <h4>📋 Analysis Details</h4>
+                                        <p class="description" id="diseaseDescription">The plant appears healthy with vibrant green leaves and no visible signs of disease.</p>
+                                    </div>
+                                    
+                                    <div class="treatment-section">
+                                        <h4>💡 Recommendations</h4>
+                                        <p class="treatment" id="treatmentRecommendation">Continue regular watering and ensure good air circulation. Monitor regularly for early disease detection.</p>
+                                    </div>
+                                </div>
+                                
+                                <button class="btn btn--secondary analyze-another" id="analyzeAnother">
+                                    📸 Analyze Another Plant
+                                </button>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Right Column - Information Sidebar -->
+                    <aside class="sidebar">
+                        <!-- About Section -->
+                        <div class="info-card">
+                            <h3>📚 About This Tool</h3>
+                            <p>Our AI-powered system uses advanced deep learning models to analyze plant leaf images and detect common diseases with high accuracy.</p>
+                            <ul class="info-list">
+                                <li>✅ Instant disease detection</li>
+                                <li>✅ Multiple plant species support</li>
+                                <li>✅ Treatment recommendations</li>
+                                <li>✅ 95%+ accuracy rate</li>
+                            </ul>
+                        </div>
+
+                        <!-- Supported Plants -->
+                        <div class="info-card">
+                            <h3>🌿 Supported Plants</h3>
+                            <div class="plant-list">
+                                <div class="plant-item">🍅 Tomato</div>
+                                <div class="plant-item">🥔 Potato</div>
+                                <div class="plant-item">🌶️ Bell Pepper</div>
+                                <div class="plant-item">🥒 Cucumber</div>
+                            </div>
+                        </div>
+
+                        <!-- Common Diseases -->
+                        <div class="info-card">
+                            <h3>🦠 Common Diseases</h3>
+                            <div class="disease-examples">
+                                <div class="disease-item">
+                                    <span class="disease-severity moderate">Early Blight</span>
+                                    <p>Fungal disease with dark concentric spots</p>
+                                </div>
+                                <div class="disease-item">
+                                    <span class="disease-severity severe">Late Blight</span>
+                                    <p>Serious disease causing rapid decay</p>
+                                </div>
+                                <div class="disease-item">
+                                    <span class="disease-severity moderate">Bacterial Spot</span>
+                                    <p>Dark spots with yellow halos</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Photo Tips -->
+                        <div class="info-card">
+                            <h3>📷 Photo Tips</h3>
+                            <ul class="tips-list">
+                                <li>Use good lighting (natural light preferred)</li>
+                                <li>Focus on the affected leaf area</li>
+                                <li>Avoid blurry or distant shots</li>
+                                <li>Include the entire leaf if possible</li>
+                                <li>Take photos against a plain background</li>
+                            </ul>
+                        </div>
+
+                        <!-- Sample Images -->
+                        <div class="info-card">
+                            <h3>🖼️ Disease Examples</h3>
+                            <div class="sample-images">
+                                <div class="sample-image">
+                                    <img src="https://pplx-res.cloudinary.com/image/upload/v1754679680/pplx_project_search_images/dcdc92fc5e9c6f06514bd17faf173c88b97471b6.png" alt="Healthy vs Diseased Plants Comparison" loading="lazy">
+                                    <p>Healthy vs Diseased Comparison</p>
+                                </div>
+                                <div class="sample-image">
+                                    <img src="https://pplx-res.cloudinary.com/image/upload/v1754734293/pplx_project_search_images/1ea3758b0eed042c79467693b3278af6c327ab53.png" alt="Early Blight on Tomato" loading="lazy">
+                                    <p>Early Blight Symptoms</p>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="disclaimer">
+                        <p><strong>⚠️ Important Disclaimer:</strong> This AI tool provides preliminary analysis only. For serious plant health issues, please consult with agricultural experts, extension services, or certified plant pathologists for professional diagnosis and treatment recommendations.</p>
+                    </div>
+                    <div class="footer-credits">
+                        <p>Powered by Advanced Machine Learning • Built for Agricultural Innovation</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
